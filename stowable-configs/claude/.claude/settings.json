@@ -2,6 +2,7 @@
   "model": "opus",
   "tui": "default",
   "theme": "dark-daltonized",
+  "editorMode": "vim",
   "permissions": {
     "deny": [
       "Read(**/.env)"
