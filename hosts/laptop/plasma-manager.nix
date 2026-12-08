@@ -52,10 +52,21 @@
           {
             iconTasks = {
               launchers = [
-                "applications:org.kde.dolphin.desktop"
-                "applications:brave-browser.desktop"
                 "applications:kitty.desktop"
+                "applications:brave-browser.desktop"
+                "applications:discord.desktop"
+                "applications:org.kde.dolphin.desktop"
+                "applications:obsidian.desktop"
               ];
+              behavior = {
+                # "alphabetically" would reorder pins and break the Meta+N mapping
+                sortingMethod = "manually";
+                grouping = {
+                  method = "byProgramName";
+                  clickAction = "cycle";
+                };
+                showTasks.onlyInCurrentDesktop = false;
+              };
             };
           }
 

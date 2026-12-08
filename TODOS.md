@@ -1,7 +1,5 @@
 # TODO
 
-- i want a markdown formatter that only enforces line lengths and nothing/little other stuff.
-
 - currently my flakes use different nixpkgs revisions which means i reinstall packages of different
   versions depending on flake, i should pin it for all my flakes and reinstall.
 
