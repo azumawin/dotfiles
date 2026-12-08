@@ -14,32 +14,35 @@
 
   programs.brave.enable = true;
 
+  # most stuff repeats here, and i am not using a shared.nix on purpose, i like to manage each host separetely.
   home.packages = with pkgs; [
+    # necessary cli utils
     curl
     gnutar
     unzip
-    wget
     ripgrep
-    difftastic
     fd
+    file
     fzf
     gcc
     gnumake
-    yt-dlp
     btop
+    fastfetch
     tree
-    mpv
+    difftastic
     lsof
-    alsa-utils
 
-    # themes
+    # kde theme related
     (pkgs.callPackage ../../pkgs/nothing-theme.nix { })
     (pkgs.callPackage ../../pkgs/blackglass-theme.nix { })
     whitesur-cursors
 
+    # misc
+    alsa-utils
+    yt-dlp
+    mpv
     discord
-    fastfetch
-    prismlauncher
+    ghidra
   ];
 
   # This value determines the Home Manager release that your configuration is
