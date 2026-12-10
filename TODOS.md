@@ -1,5 +1,11 @@
 # TODO
 
+- i want my terminal window to look nicer, i would like if it had like some neon/green outline
+  around it that has some padding from the actual edge of the screen instead of ugly defaults i have
+  rn on kde, noir-dark-global-6 colour looked nice, but i dont like kde
+
+- update nixpkgs url (claude code remote control doesnt work cause current claude code is outdated)
+
 - currently my flakes use different nixpkgs revisions which means i reinstall packages of different
   versions depending on flake, i should pin it for all my flakes and reinstall.
 
