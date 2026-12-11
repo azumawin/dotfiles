@@ -1,0 +1,80 @@
+/* my overrides for his modules, which shell out to a script framework
+ * (~/.config/hypr/scripts/*.sh) that is not vendored here. waybar keeps the FIRST
+ * definition of a key, so config.jsonc includes this file BEFORE Modules* for these
+ * to take effect. note that merging is per key, not per module: a key of his that
+ * I do not name here still applies. */
+{
+"custom/power": {
+  "format": " ⏻ ",
+  "on-click": "wlogout",
+  "tooltip": true,
+  "tooltip-format": "Power menu",
+  },
+
+
+"custom/keyboard": {
+  "exec": "hyprctl devices -j | jq -r '.keyboards[] | select(.main) | .active_keymap' | cut -c1-2 | tr a-z A-Z",
+  "interval": 1,
+  "format": " {} ",
+  "on-click": "hyprctl switchxkblayout all next",
+  "tooltip": false,
+  },
+
+/* charge of the connected bluetooth device. plain `bluetoothctl info` reports the
+ * default device, and the module hides itself when the output is empty, ie when
+ * nothing is connected or the device does not report a battery. */
+"custom/btbattery": {
+  "exec": "bluetoothctl info | awk -F'[()]' '/Battery Percentage/{print $2}'",
+  "interval": 30,
+  "format": "󰂄 {}%",
+  "tooltip": false,
+  },
+
+/* pipewire-pulse is up, so the native pulseaudio module works. his clicks and
+ * scrolls all go through a missing Volume.sh, and scroll is what I actually want
+ * on this one, so every handler is named here explicitly.
+ *
+ * one literal speaker glyph instead of {icon}: his format-icons picks a per-port
+ * icon and the headset entry is U+F590, a nerd fonts v2 codepoint that no font
+ * installed here still has, so a bluetooth headset sink rendered as an "f5 90"
+ * tofu box. his format-bluetooth also put a second bluetooth glyph right next to
+ * the bluetooth module. format-icons is left unused rather than rewritten, since
+ * his per-port entries would merge back in regardless. */
+"pulseaudio": {
+  "format": "󰕾 {volume}%",
+  "format-bluetooth": "󰕾 {volume}%",
+  "format-muted": "󰖁 {volume}%",
+  "format-bluetooth-muted": "󰖁 {volume}%",
+  "scroll-step": 5.0,
+  "smooth-scrolling-threshold": 1,
+  "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+  "on-click-right": "pavucontrol",
+  "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+",
+  "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
+  "tooltip-format": "{desc} | {volume}%",
+  },
+
+/* only the two click handlers, his format/icons/states are fine. left click
+ * still toggles to time-remaining via his format-alt-click. */
+"battery": {
+  "on-click-middle": "",
+  "on-click-right": "",
+  },
+
+/* his version right-clicks into a missing script, and the left click is the only
+ * one I use anyway. */
+"network": {
+  "format": "{ifname}",
+  "format-wifi": "{icon}",
+  "format-ethernet": "󰌘",
+  "format-disconnected": "󰌙",
+  "format-linked": "󰈁 {ifname} (No IP)",
+  "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+  "tooltip-format": "{ipaddr}  {bandwidthUpBits}  {bandwidthDownBits}",
+  "tooltip-format-wifi": "{essid} {icon} {signalStrength}%",
+  "tooltip-format-ethernet": "{ifname} 󰌘",
+  "tooltip-format-disconnected": "󰌙 Disconnected",
+  "max-length": 30,
+  "on-click": "nm-connection-editor",
+  },
+}

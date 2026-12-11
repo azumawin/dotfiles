@@ -1,0 +1,182 @@
+/* ---- 💫 https://github.com/JaKooLit 💫 ---- */
+/* Translucent. trimmed: only selectors for modules config.jsonc actually places.
+ * his full sheet (weather + its 10 state classes, mpd, backlight/pulseaudio
+ * sliders, taskbar, cpu/memory/disk/temperature, ...) is upstream if a module
+ * ever comes back. */
+
+@define-color critical #ff0000; /* critical color */
+@define-color warning #f3f809;  /* warning color */
+@define-color fgcolor #ffffff;  /* foreground color */
+@define-color bgcolor #303030;  /* background color */
+@define-color bgcolor #222436;  /* background color */
+@define-color alert   #df3320;
+
+@define-color accent1 #ff7a93;
+@define-color accent2 #b9f27c;
+@define-color accent3 #ff9e64;
+@define-color accent4 #bb9af7;
+@define-color accent5 #7da6ff;
+@define-color accent6 #0db9d7;
+
+* {
+font-family: "Lilex Nerd Font", "JetBrainsMono Nerd Font", monospace; /* lilex is what is actually installed, see apps/kitty.nix */
+font-weight: bold;
+min-height: 0;
+/* absolute, NOT a percentage: this rule is on the `*` selector, so a percentage
+ * compounds at every nesting level (his 97% shrinks a little, 125% ballooned the
+ * bar to 138px tall). */
+font-size: 16px;
+font-feature-settings: '"zero", "ss01", "ss02", "ss03", "ss04", "ss05", "cv31"';
+}
+
+window#waybar {
+    /* his default was rgba(0,0,0,0.3), far too see-through to read against a wallpaper */
+    background-color: rgba(0,0,0,0.85);
+    color: #ffffff;
+    transition-property: background-color;
+    transition-duration: .5s;
+    border-radius: 10px;
+}
+
+window#waybar.hidden {
+    opacity: 0.1;
+}
+
+tooltip {
+    background: #1e1e2e;
+    opacity: 0.6;
+    border-radius: 10px;
+    border-width: 2px;
+    border-style: solid;
+    border-color: #11111b;
+}
+
+#workspaces button {
+    background-color: transparent;
+    color: #ffffff;
+    box-shadow: none;
+	text-shadow: none;
+    padding: 4px;
+    border-radius: 9px;
+    animation: gradient_f 20s ease-in infinite;
+    transition: all 0.5s cubic-bezier(.55,-0.68,.48,1.682);
+}
+
+#workspaces button.active {
+    background-color: transparent;
+    color: @accent1;
+    padding-left: 8px;
+    padding-right: 8px;
+    animation: gradient_f 20s ease-in infinite;
+    transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
+}
+
+#workspaces button:hover {
+    background: rgba(0, 0, 0, 0.2);
+	color: @accent3;
+    padding-left: 2px;
+    padding-right: 2px;
+    animation: gradient_f 20s ease-in infinite;
+    transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
+}
+
+#workspaces button.focused {
+    background-color: #bbccdd;
+    color: @accent2;
+    /* box-shadow: inset 0 -3px #ffffff; */
+}
+
+#workspaces button.urgent {
+    background-color: #eb4d4b;
+}
+
+/* shared padding for every module in the bar */
+#battery,
+#bluetooth,
+#clock,
+#mpris,
+#network,
+#pulseaudio,
+#workspaces,
+#custom-btbattery,
+#custom-keyboard,
+#custom-menu,
+#custom-power {
+	padding-top: 4px;
+	padding-bottom: 4px;
+	padding-right: 6px;
+	padding-left: 6px;
+}
+
+#clock {
+    color: @accent2;
+}
+
+#battery {
+    color: @accent5;
+}
+
+/* #battery.charging {
+    color: #ffffff;
+    background-color: #26A65B;
+} */
+
+@keyframes blink {
+    to {
+        background-color: #ffffff;
+        color: #333333;
+    }
+}
+
+#battery.critical:not(.charging) {
+    color: @critical;
+	animation-name: blink;
+	animation-duration: 3.0s;
+	animation-timing-function: steps(12);
+	animation-iteration-count: infinite;
+	animation-direction: alternate;
+}
+
+label:focus {
+    background-color: #000000;
+}
+
+#custom-menu{
+    color: #FFFFFF;
+    /*padding: 3px;*/
+}
+
+#custom-keyboard {
+    color: @accent1;
+}
+
+#bluetooth,
+#custom-btbattery {
+    color: #1e66f5;
+}
+
+#network {
+    color: @accent3;
+}
+
+#network.disconnected {
+    color: @alert;
+}
+
+#pulseaudio {
+    color: @accent4;
+}
+
+/* waybar sets a class, not an id: #pulseaudio.muted. his #pulseaudio-muted never
+ * matched anything. */
+#pulseaudio.muted {
+    color: @accent2;
+}
+
+#custom-power {
+    color: #cc3436;
+}
+
+#custom-separator {
+    color: #606060;
+}

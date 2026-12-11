@@ -1,0 +1,29 @@
+/* hand-written replacement for jakoolit's wallust-generated palette.
+ * his waybar/swaync styles expect exactly these names, so keeping the contract
+ * means his css works unchanged without pulling in wallust.
+ *
+ * color12 is the main accent his styles use for borders and highlights, so the
+ * neon green from the terminal outline lives there. keep it in sync with
+ * stowable-configs/hypr/.config/hypr/colors.conf. */
+
+@define-color foreground     #e6f2e6;
+@define-color background     #0a0c0a;
+@define-color background-alt rgba(10,12,10,0.25);
+@define-color cursor         #39ff14;
+
+@define-color color0  #1b1b1d;
+@define-color color1  #eb3131;
+@define-color color2  #39ff14;
+@define-color color3  #b8ff5c;
+@define-color color4  #27272a;
+@define-color color5  #9d4edd;
+@define-color color6  #14ffe8;
+@define-color color7  #e6f2e6;
+@define-color color8  #5a6b5a;
+@define-color color9  #ff5c5c;
+@define-color color10 #6dff4d;
+@define-color color11 #d4ff7a;
+@define-color color12 #39ff14;
+@define-color color13 #ff3b6b;
+@define-color color14 #7affff;
+@define-color color15 #ffffff;

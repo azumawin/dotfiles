@@ -1,0 +1,49 @@
+// his module definitions, my layout. mirrors the kde top panel it replaces:
+// launcher on the left, workspaces, clock in the middle, status on the right.
+// module names come from the Modules* files next to this one, see those for options.
+//
+// NOTE on include order: waybar keeps the FIRST definition it sees for a key and
+// logs "Option x is already set; ignoring value" for later ones. so this file wins
+// over every include, and UserModules (my overrides) has to come before his files.
+{
+"include": [
+  "$HOME/.config/waybar/UserModules",
+  "$HOME/.config/waybar/Modules",
+  "$HOME/.config/waybar/ModulesWorkspaces",
+  "$HOME/.config/waybar/ModulesCustom",
+  ],
+
+"layer": "top",
+"position": "top",
+"exclusive": true,
+"passthrough": false,
+"gtk-layer-shell": true,
+"height": 42,
+"margin-left": 6,
+"margin-right": 6,
+"margin-top": 4,
+
+"modules-left": [
+  "custom/menu",
+  "hyprland/workspaces#rw",
+  "custom/separator#blank",
+  "mpris",
+  ],
+
+"modules-center": [
+  "clock#2",
+  ],
+
+// deliberately short: keyboard layout, volume, bluetooth, connected bt device
+// charge, wifi, battery, power menu. no "tray" on purpose, it only duplicated
+// bluetooth/network via the blueman and nm xdg-autostart applets.
+"modules-right": [
+  "custom/keyboard",
+  "pulseaudio",
+  "bluetooth",
+  "custom/btbattery",
+  "network",
+  "battery",
+  "custom/power",
+  ],
+}

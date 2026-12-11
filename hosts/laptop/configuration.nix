@@ -71,6 +71,31 @@ in
     ktexteditor
   ];
 
+  # Hyprland. plasma6 above is deliberately left enabled so sddm still offers it as
+  # a session to fall back to while hyprland is being set up. drop plasma6, its
+  # excludePackages and ./plasma-manager.nix together once hyprland is trusted.
+  programs.hyprland = {
+    enable = true;
+    # the hyprland package ships both hyprland.desktop and hyprland-uwsm.desktop in
+    # share/wayland-sessions, so sddm lists the uwsm session either way. leaving this
+    # false meant that entry execed a uwsm that was never installed and bounced
+    # straight back to the login screen, so enable it and let both entries work.
+    withUWSM = true;
+    xwayland.enable = true;
+  };
+
+  # hyprlock needs its own pam entry, without this it cannot authenticate and the
+  # lock screen becomes a lockout
+  programs.hyprlock.enable = true;
+
+  # plasma brought its own portals. the hyprland portal handles screencopy and the
+  # gtk one handles file pickers, both are needed.
+  xdg.portal = {
+    enable = true;
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+    configPackages = [ pkgs.xdg-desktop-portal-gtk ];
+  };
+
   environment.sessionVariables = {
     EDITOR = "nvim";
     VISUAL = "nvim";
@@ -178,10 +203,6 @@ in
     enable = true;
     setSocketVariable = true;
   };
-
-  # enable virtualbox daemon and add my user to its group
-  virtualisation.virtualbox.host.enable = true;
-  users.extraUsers.azuma.extraGroups = [ "vboxusers" ];
 
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you

@@ -1,0 +1,20 @@
+// trimmed from JaKooLit's ModulesCustom: menu is the launcher button on the left,
+// separator#blank is the gap after the workspaces. my own custom modules (power,
+// keyboard, btbattery) live in UserModules instead, since his all shell out to a
+// script framework that is not vendored here.
+{
+"custom/menu": {
+	"format": "  ",
+	"on-click": "pkill rofi || rofi -show drun -modi run,drun,filebrowser,window",
+	"on-click-middle": "$HOME/.config/hypr/UserScripts/WallpaperSelect.sh",
+	"on-click-right": "$HOME/.config/hypr/scripts/WaybarLayout.sh",
+	"tooltip": true,
+	"tooltip-format": "Left Click: Rofi Menu\nMiddle Click: Wallpaper Menu\nRight Click: Waybar Layout Menu",
+},
+
+"custom/separator#blank": {
+	"format": "",
+	"interval": "once",
+	"tooltip": false
+},
+}

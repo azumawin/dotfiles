@@ -5,6 +5,10 @@
     ../../apps/nvim.nix
     ../../apps/vim.nix
     ../../apps/kitty.nix
+    ../../apps/hyprland.nix
+    ../../apps/waybar.nix
+    ../../apps/rofi.nix
+    ../../apps/swaync.nix
     ../../apps/tmux.nix
     ../../apps/claude.nix
     ../../apps/git.nix
@@ -13,6 +17,19 @@
   ];
 
   programs.brave.enable = true;
+
+  # hyprland bits that differ per host. monitors.conf is sourced first by
+  # stowable-configs/hypr/.config/hypr/hyprland.conf.
+  # note nwg-displays cannot write to it, it is a read-only store symlink, so copy
+  # whatever it produces back into this file by hand.
+  xdg.configFile."hypr/monitors.conf".source = ./hypr-monitors.conf;
+  xdg.configFile."hypr/hyprpaper.conf".source = ./hypr-wallpaper.conf;
+
+  # every image in resources/ is linked here, and hosts/<host>/hypr-wallpaper.conf
+  # picks one by filename. this way changing wallpaper is one line in one file and
+  # the file extension never has to match a name somewhere else.
+  xdg.dataFile."dotfiles-wallpapers".source = ../../resources;
+  xdg.dataFile."lockscreen.png".source = ../../resources/nixos.png;
 
   # most stuff repeats here, and i am not using a shared.nix on purpose, i like to manage each host separately.
   home.packages = with pkgs; [

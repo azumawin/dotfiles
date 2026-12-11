@@ -1,0 +1,10 @@
+/* his version asked for JetBrainsMono Nerd Font. using lilex instead, which is the
+ * nerd font already installed in apps/kitty.nix, so no new font dependency. */
+
+configuration {
+  font: "Lilex Nerd Font SemiBold 14";
+}
+
+element-text {
+  font: "Lilex Nerd Font SemiBold 12";
+}

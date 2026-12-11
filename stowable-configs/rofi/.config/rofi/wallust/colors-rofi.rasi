@@ -1,0 +1,47 @@
+/* hand-written replacement for jakoolit's wallust-generated rofi palette.
+ * same colors as waybar/wallust/colors-waybar.css, in rofi's variable names. */
+
+* {
+  active-background:   #39ff14;
+  active-foreground:   #0a0c0a;
+  normal-background:   #0a0c0a;
+  normal-foreground:   #e6f2e6;
+  urgent-background:   #eb3131;
+  urgent-foreground:   #e6f2e6;
+
+  alternate-active-background: #39ff14;
+  alternate-active-foreground: #0a0c0a;
+  alternate-normal-background: #0a0c0a;
+  alternate-normal-foreground: #e6f2e6;
+  alternate-urgent-background: #0a0c0a;
+  alternate-urgent-foreground: #e6f2e6;
+
+  selected-active-background:  #39ff14;
+  selected-active-foreground:  #0a0c0a;
+  selected-normal-background:  #39ff14;
+  selected-normal-foreground:  #0a0c0a;
+  selected-urgent-background:  #eb3131;
+  selected-urgent-foreground:  #e6f2e6;
+
+  background-color: #0a0c0a;
+  background:       rgba(10,12,10,0.75);
+  foreground:       #e6f2e6;
+  border-color:     #39ff14;
+
+  color0:  #1b1b1d;
+  color1:  #eb3131;
+  color2:  #39ff14;
+  color3:  #b8ff5c;
+  color4:  #27272a;
+  color5:  #9d4edd;
+  color6:  #14ffe8;
+  color7:  #e6f2e6;
+  color8:  #5a6b5a;
+  color9:  #ff5c5c;
+  color10: #6dff4d;
+  color11: #d4ff7a;
+  color12: #39ff14;
+  color13: #ff3b6b;
+  color14: #7affff;
+  color15: #ffffff;
+}
