@@ -5,6 +5,7 @@
     ../../apps/vim.nix
     ../../apps/kitty.nix
     ../../apps/hyprland.nix
+    ../../apps/theme.nix
     ../../apps/waybar.nix
     ../../apps/rofi.nix
     ../../apps/swaync.nix
@@ -47,9 +48,6 @@
     tree
     difftastic
     lsof
-
-    # cursor theme. nothing sets it yet, hyprland needs XCURSOR_THEME for that.
-    whitesur-cursors
 
     # misc
     yt-dlp
