@@ -8,7 +8,7 @@
 	"on-scroll-down": "hyprctl dispatch workspace e-1",
 	"format": "{icon}",
     "format-icons": {
-        "1": "Terminal ",
+        "1": "Terminal  ",
         "2": "Browser 🦁",
         "3": "Discord  ",
     },

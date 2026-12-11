@@ -4,6 +4,14 @@
 
 { config, pkgs, ... }:
 
+let
+  # the sddm greeter theme, see pkgs/sddm-astronaut-cyberpunk.nix
+  sddm-astronaut-cyberpunk = pkgs.callPackage ../../pkgs/sddm-astronaut-cyberpunk.nix {
+    # the login screen shows the same picture as the hyprlock lock screen, which
+    # home.nix links as ~/.local/share/lockscreen.png
+    background = ../../resources/nixos.png;
+  };
+in
 {
   imports = [
     # Include the results of the hardware scan.
@@ -40,11 +48,33 @@
     };
   };
 
-  # SDDM with its own built-in greeter. the old breeze-nixos theme is gone with
-  # plasma: its QML imports (org.kde.breeze.components, org.kde.plasma.components)
-  # only resolved because plasma6 installed plasma-workspace and libplasma
-  # system-wide. picking a plasma-free theme is a separate TODO.
-  services.displayManager.sddm.enable = true;
+  # SDDM with the sddm-astronaut cyberpunk theme, replacing the breeze-nixos theme
+  # that died with plasma (its QML imports org.kde.breeze.components and
+  # org.kde.plasma.components only resolved because plasma6 installed
+  # plasma-workspace and libplasma system-wide). astronaut is plain qt6 and pulls in
+  # no plasma.
+  #
+  # this takes three options, not one:
+  #   theme             only names a directory, and sddm looks for it in ThemeDir,
+  #                     which the nixos module hardcodes to
+  #                     /run/current-system/sw/share/sddm/themes. that is what the
+  #                     systemPackages line below is for, the theme is useless
+  #                     without it.
+  #   extraPackages     becomes the greeter's QML2_IMPORT_PATH. the theme imports
+  #                     QtMultimedia and QtQuick.VirtualKeyboard, and listing the
+  #                     theme itself is enough because the package propagates them.
+  #   fonts.packages    the theme's font (KogniGear) ships inside the package, and
+  #                     fontconfig only sees fonts.packages, not systemPackages.
+  #
+  # the greeter stays on X11 on purpose: sddm.wayland.enable defaults its compositor
+  # to kwin, which would drag plasma back in.
+  services.displayManager.sddm = {
+    enable = true;
+    theme = "sddm-astronaut-theme";
+    extraPackages = [ sddm-astronaut-cyberpunk ];
+  };
+  environment.systemPackages = [ sddm-astronaut-cyberpunk ];
+  fonts.packages = [ sddm-astronaut-cyberpunk ];
 
   # plasma6 used to set this to "plasma"; without it sddm just pre-selects nothing.
   services.displayManager.defaultSession = "hyprland-uwsm";

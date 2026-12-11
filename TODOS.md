@@ -1,13 +1,29 @@
 # TODO
 
-- i want my terminal window to look nicer, i would like if it had like some neon/green outline
-  around it that has some padding from the actual edge of the screen instead of ugly defaults i have
-  rn on kde, noir-dark-global-6 colour looked nice, but i dont like kde
+- opening an image through dolphin in workspace 1 opens the image in workspace 3, fix. at the time
+  of testing i had 2 windows open on workspace 1 and thye wre tiled
 
 - update nixpkgs url (claude code remote control doesnt work cause current claude code is outdated)
 
 - currently my flakes use different nixpkgs revisions which means i reinstall packages of different
   versions depending on flake, i should pin it for all my flakes and reinstall.
+
+- need to clean my generations
+
+- need to have 1 shared color palette for the whole system so nothing feels out of place, i like
+  gruvbox and bark
+
+- maybe neon outline, i liked noir-dark-global-6 color palette on kde
+
+- cursor in bare kitty changes style (insert and normal) whereas in tmux it doesn't, pick one and
+  use in both
+
+- make workspaces in waybar be named after the currently focused application and also add icon of
+  focused application
+
+- need a way to sometimes open windows as tiled and sometimes as floating because for zathura +
+  latex workflow i want it to be floating so i can alt tab, there are more cases like this, but
+  sometimes i wanna use tiling
 
 - gh, lazygit
 

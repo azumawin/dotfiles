@@ -31,6 +31,10 @@
   # for xwayland apps, and the XCURSOR_* session vars. hyprland itself is told in
   # hyprland.conf, because sddm never sources hm-session-vars.sh.
   home.pointerCursor = {
+    # home-manager used to infer this from the block being defined at all, and
+    # warned about relying on that. without it the whole block silently generates
+    # nothing once that fallback goes.
+    enable = true;
     name = "catppuccin-latte-light-cursors";
     package = pkgs.catppuccin-cursors.latteLight;
     size = 24;
