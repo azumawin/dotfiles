@@ -4,18 +4,6 @@
 
 { config, pkgs, ... }:
 
-let
-  # Breeze SDDM theme with nixos wallpaper patched in; the theme's own theme.conf
-  # lives in the store, so it has to be copied out to be changed.
-  sddmTheme = pkgs.runCommandLocal "sddm-breeze-nixos" { } ''
-    mkdir -p $out/share/sddm/themes
-    cp -r ${pkgs.kdePackages.plasma-desktop}/share/sddm/themes/breeze \
-      $out/share/sddm/themes/breeze-nixos
-    chmod -R u+w $out/share/sddm/themes/breeze-nixos
-    sed -i "s|^background=.*|background=${../../resources/nixos.png}|" \
-      $out/share/sddm/themes/breeze-nixos/theme.conf
-  '';
-in
 {
   imports = [
     # Include the results of the hardware scan.
@@ -52,29 +40,17 @@ in
     };
   };
 
-  # Enable the KDE Plasma Desktop Environment.
-  services.displayManager.sddm = {
-    enable = true;
-    theme = "${sddmTheme}/share/sddm/themes/breeze-nixos";
-    # the sddm module only sets these itself when theme == "breeze"
-    settings.Theme = {
-      CursorTheme = "breeze_cursors";
-      CursorSize = 24;
-    };
-  };
-  services.desktopManager.plasma6.enable = true;
+  # SDDM with its own built-in greeter. the old breeze-nixos theme is gone with
+  # plasma: its QML imports (org.kde.breeze.components, org.kde.plasma.components)
+  # only resolved because plasma6 installed plasma-workspace and libplasma
+  # system-wide. picking a plasma-free theme is a separate TODO.
+  services.displayManager.sddm.enable = true;
 
-  environment.plasma6.excludePackages = with pkgs.kdePackages; [
-    plasma-browser-integration
-    konsole
-    elisa
-    kate
-    ktexteditor
-  ];
+  # plasma6 used to set this to "plasma"; without it sddm just pre-selects nothing.
+  services.displayManager.defaultSession = "hyprland-uwsm";
 
-  # Hyprland. plasma6 above is deliberately left enabled so sddm still offers it as
-  # a session to fall back to while hyprland is being set up. drop plasma6, its
-  # excludePackages and ./plasma-manager.nix together once hyprland is trusted.
+  # Hyprland is the only session now; plasma6, its excludePackages and
+  # ./plasma-manager.nix are all gone.
   programs.hyprland = {
     enable = true;
     # the hyprland package ships both hyprland.desktop and hyprland-uwsm.desktop in

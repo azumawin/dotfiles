@@ -1,7 +1,6 @@
 { pkgs, ... }:
 {
   imports = [
-    ./plasma-manager.nix
     ../../apps/nvim.nix
     ../../apps/vim.nix
     ../../apps/kitty.nix
@@ -49,9 +48,7 @@
     difftastic
     lsof
 
-    # kde theme related
-    (pkgs.callPackage ../../pkgs/nothing-theme.nix { })
-    (pkgs.callPackage ../../pkgs/blackglass-theme.nix { })
+    # cursor theme. nothing sets it yet, hyprland needs XCURSOR_THEME for that.
     whitesur-cursors
 
     # misc
