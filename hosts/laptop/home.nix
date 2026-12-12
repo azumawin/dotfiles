@@ -5,6 +5,7 @@
     ../../apps/vim.nix
     ../../apps/kitty.nix
     ../../apps/hyprland.nix
+    ../../apps/mime.nix
     ../../apps/theme.nix
     ../../apps/waybar.nix
     ../../apps/rofi.nix
