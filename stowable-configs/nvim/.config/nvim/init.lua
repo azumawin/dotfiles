@@ -55,9 +55,4 @@ require("lazy").setup({
         event = "InsertEnter",
         config = true,
     },
-
-    {
-        "mg979/vim-visual-multi",
-        branch = "master",
-    },
 }, { lockfile = vim.fn.expand("~/dotfiles/stowable-configs/nvim/.config/nvim/lazy-lock.json") })
