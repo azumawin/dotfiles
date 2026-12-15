@@ -9,8 +9,8 @@
 	"format": "{icon}",
     "format-icons": {
         "1": "Terminal  ",
-        "2": "Browser 🦁",
-        "3": "Discord  ",
+        "2": "Workspace 2",
+        "3": "Workspace 3",
     },
 	"format-window-separator": " ",
 	"window-rewrite-default": " ",
