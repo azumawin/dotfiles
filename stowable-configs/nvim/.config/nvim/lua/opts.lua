@@ -24,8 +24,9 @@ vim.opt.wrap = false -- don't wrap text longer than the screen
 -- vim.opt.undodir = vim.fn.expand("~/.local/state/nvim/undo//")
 
 vim.opt.updatetime = 1000
-vim.opt.guicursor =
-    "n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20,t:ver25-blinkon500-blinkoff500-TermCursor"
+-- vim.opt.guicursor =
+--     "n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20,t:ver25-blinkon500-blinkoff500-TermCursor"
+vim.opt.guicursor = "" -- block cursor
 
 -- https://www.reddit.com/r/neovim/comments/1c0bemk/using_ripgrep_as_grepprg_to_search_in_the_current/
 vim.o.grepprg = "rg --vimgrep --smart-case --hidden --glob '!.git'"

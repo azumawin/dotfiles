@@ -12,9 +12,6 @@
 
 - maybe neon outline, i liked noir-dark-global-6 color palette on kde
 
-- cursor in bare kitty changes style (insert and normal) whereas in tmux it doesn't, pick one and
-  use in both
-
 - make workspaces in waybar be named after the currently focused application and also add icon of
   focused application
 
