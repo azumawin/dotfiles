@@ -5,11 +5,16 @@
     enable = true;
 
     defaultApplications = {
-      # dolphin is the only real file manager installed, but kitty-open.desktop
-      # (shipped by the kitty package, NoDisplay so it never shows in rofi) also
-      # claims inode/directory and sorts ahead of dolphin in mimeinfo.cache, so
-      # without this line xdg-open on a folder opens a terminal cwd'd into it.
       "inode/directory" = "org.kde.dolphin.desktop";
+
+      "image/png" = "org.kde.gwenview.desktop";
+      "image/jpeg" = "org.kde.gwenview.desktop";
+      "image/gif" = "org.kde.gwenview.desktop";
+      "image/webp" = "org.kde.gwenview.desktop";
+      "image/bmp" = "org.kde.gwenview.desktop";
+      "image/tiff" = "org.kde.gwenview.desktop";
+      "image/avif" = "org.kde.gwenview.desktop";
+      "image/svg+xml" = "org.kde.gwenview.desktop";
 
       "x-scheme-handler/http" = "brave-browser.desktop";
       "x-scheme-handler/https" = "brave-browser.desktop";

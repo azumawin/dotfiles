@@ -1,8 +1,5 @@
 # TODO
 
-- opening an image through dolphin in workspace 1 opens the image in workspace 3, fix. at the time
-  of testing i had 2 windows open on workspace 1 and thye wre tiled
-
 - update nixpkgs url (claude code remote control doesnt work cause current claude code is outdated)
 
 - currently my flakes use different nixpkgs revisions which means i reinstall packages of different

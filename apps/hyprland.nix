@@ -27,10 +27,9 @@
     wlogout # power menu, replaces the kickoff leave menu
     nwg-displays # gui monitor arranger, writes to ~/.config/hypr/monitors.conf
 
-    # his waybar modules shell out to these
-    hyprpicker # colour picker, the waybar eyedropper module
-    pamixer # his audio group module uses it
-    jq # his keyboard-layout module parses hyprctl json
+    hyprpicker
+    pamixer
+    jq
 
     # the keybinds in keybinds.conf shell out to these
     brightnessctl
@@ -39,13 +38,12 @@
     grim
     slurp
 
-    # tray applets, plasma had these as systemtray widgets
     networkmanagerapplet
     blueman
 
-    # pinned on the old kde taskbar, installing it explicitly so it survives
-    # dropping plasma6 from configuration.nix later
     kdePackages.dolphin
+
+    kdePackages.gwenview
   ];
 
   # hyprpolkitagent only ships a systemd user unit and a dbus service, no bin/, so
